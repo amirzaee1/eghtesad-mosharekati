@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اقتصاد مشارکتی</title>
+<meta name="description" content="چطور چیزی که دارید و ازش استفاده نمی‌کنید، می‌تونه درآمد بسازه؟">
+<meta property="og:title" content="اقتصاد مشارکتی">
+<meta property="og:description" content="چطور چیزی که دارید و ازش استفاده نمی‌کنید، می‌تونه درآمد بسازه؟">
+<meta property="og:image" content="https://amirzaee1.github.io/eghtesad-mosharekati/media/cover.jpg">
+<meta property="og:type" content="video.other">
+<meta name="theme-color" content="#F4ECDF">
+<style>
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-SemiBold.ttf); font-display: swap; }
+@font-face { font-family: Lalezar; src: url(fonts/Lalezar-Regular.ttf); font-display: swap; }
+:root { --paper: #F4ECDF; --ink: #221D18; --or: #E5602A; --soft: rgba(34,29,24,.6); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #1d1915; color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; overflow: hidden; }
+#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#frame { position: relative; height: 100dvh; aspect-ratio: 9 / 16; max-width: 100vw; background: var(--paper); overflow: hidden; }
+@supports not (height: 100dvh) { #frame { height: 100vh; } }
+video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--paper); opacity: 0; transition: opacity .25s; }
+video.on { opacity: 1; }
+#bar { position: absolute; top: 0; right: 0; left: 0; height: 5px; background: rgba(34,29,24,.12); z-index: 3; }
+#bar i { position: absolute; right: 0; top: 0; bottom: 0; width: 0; background: var(--or); }
+#bar b { position: absolute; top: -3px; width: 11px; height: 11px; margin-right: -5px; border-radius: 50%; background: var(--paper); border: 2px solid var(--or); }
+#paused { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; z-index: 2; pointer-events: none; }
+#paused span { width: 96px; height: 96px; border-radius: 50%; background: rgba(244,236,223,.92); box-shadow: 0 8px 24px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; }
+.show { display: flex !important; }
+/* cards */
+.veil { position: absolute; inset: 0; z-index: 5; display: none; align-items: flex-end; justify-content: center; background: linear-gradient(to top, rgba(29,25,21,.55), rgba(29,25,21,.05) 70%); }
+.card { width: 100%; margin: 0 0 env(safe-area-inset-bottom); padding: 26px 22px 24px; background: var(--paper); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.25);
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(120,95,60,.10) 31px 32px); transform: translateY(100%); transition: transform .45s cubic-bezier(.23,1,.32,1); }
+.veil.show .card { transform: none; }
+.step { font-family: Lalezar, Vazirmatn, sans-serif; color: var(--or); font-size: 17px; margin-bottom: 4px; }
+h2 { font-family: Lalezar, Vazirmatn, sans-serif; font-weight: normal; font-size: 30px; line-height: 1.35; margin: 0 0 4px; }
+.hint { color: var(--soft); font-size: 15px; margin: 0 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
+.chip { font: inherit; font-size: 17px; padding: 10px 16px; border-radius: 999px; border: 2px solid rgba(34,29,24,.35); background: #FBF5EA; color: var(--ink); cursor: pointer; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--or); background: var(--or); color: #fff; }
+.go { font: inherit; font-family: Lalezar, Vazirmatn, sans-serif; font-size: 22px; width: 100%; padding: 13px; border: 0; border-radius: 14px; background: var(--ink); color: var(--paper); cursor: pointer; transition: opacity .2s; }
+.go:disabled { opacity: .3; cursor: default; }
+.note { min-height: 24px; color: var(--or); font-size: 16px; margin: -6px 0 12px; }
+/* start */
+#start { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 26px 9vh;
+  background: linear-gradient(to top, rgba(244,236,223,1) 46%, rgba(244,236,223,.0) 58%), url(media/cover.jpg) center / cover; }
+#start h1 { font-family: Lalezar, Vazirmatn, sans-serif; font-weight: normal; color: var(--or); font-size: 44px; margin: 0; }
+#start p { margin: 6px 0 22px; font-size: 19px; line-height: 1.8; }
+#start .go { max-width: 360px; font-size: 26px; padding: 15px; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="frame">
+  <video id="v0" playsinline preload="auto"></video>
+  <video id="v1" playsinline preload="auto"></video>
+  <div id="bar"><i></i></div>
+  <div id="paused"><span><svg width="38" height="38" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#221D18"/></svg></span></div>
+
+  <div id="start">
+    <p>چطور چیزی که دارید و ازش استفاده نمی‌کنید،<br>می‌تونه درآمد بسازه؟</p>
+    <button class="go" id="play">شروع</button>
+  </div>
+
+  <div class="veil" id="ask"><div class="card">
+    <div class="step" id="askStep"></div>
+    <h2 id="askTitle"></h2>
+    <p class="hint" id="askHint"></p>
+    <div class="chips" id="askChips"></div>
+    <div class="note" id="askNote"></div>
+    <button class="go" id="askGo" disabled></button>
+  </div></div>
+</div></div>
+
+<script>
+// four parts of one film; between them the viewer answers one small question, then the film goes on
+const PARTS = [253.55, 335.95, 283.5, 146.917];            // seconds (cut at the start of sections 8, 15 and 20)
+const TOTAL = PARTS.reduce((a, b) => a + b, 0);
+const STOPS = [
+  { step: 'یه لحظه…', title: 'کدوم‌ها رو دارید؟', hint: 'هر چند تا که خواستید.', many: true, key: 'have',
+    opts: ['وقت اضافه', 'ارتباط و تجربه', 'ماشین', 'اتاق یا انباری خالی', 'جای پارک', 'هنوز مطمئن نیستم'], go: 'ثبت شد، ادامه' },
+  { step: 'یه لحظه…', title: 'تا اینجا چی بیشتر به چشمتون اومد؟', hint: 'یکی رو انتخاب کنید.', key: 'liked',
+    opts: ['حذف واسطه‌ها', 'قیمت مناسب‌تر', 'کیفیت بالا', 'محصول ایرانیِ مطمئن'], go: 'بریم ببینیم سهم شما کجاست' },
+  { step: 'یه لحظه…', title: 'الان کدوم سؤال تو ذهنتونه؟', hint: 'یکی رو بزنید؛ جوابش همین الان میاد.', key: 'doubt',
+    opts: ['این هرمی نیست؟', 'وقت ندارم', 'پول ندارم', 'بلد نیستم'], go: 'جوابش رو ببینم' },
+];
+const END = { step: 'آخر فیلم', title: 'الان به کدوم نزدیک‌ترید؟', key: 'path',
+  opts: ['خریدار هوشمند', 'معرفی تجربه', 'کارآفرینی', 'هنوز دارم فکر می‌کنم'], go: 'دوباره از اول ببینم' };
+
+const $ = (id) => document.getElementById(id);
+const vids = [$('v0'), $('v1')];
+let part = 0, cur = 0;
+const saved = JSON.parse(localStorage.getItem('eghtesad') || '{}');
+const save = () => localStorage.setItem('eghtesad', JSON.stringify(saved));
+
+// progress bar (no marks: the stops are a surprise)
+const done = () => PARTS.slice(0, part).reduce((a, b) => a + b, 0);
+setInterval(() => { $('bar').firstElementChild.style.width = ((done() + (vids[cur].currentTime || 0)) / TOTAL * 100) + '%'; }, 250);
+
+function load(v, n) { v.src = `media/p${n + 1}.mp4`; v.poster = `media/p${n + 1}.jpg`; v.load(); }
+function playPart(n) {
+  part = n;
+  const v = vids[cur];
+  if (!v.src.endsWith(`p${n + 1}.mp4`)) load(v, n);
+  v.classList.add('on'); vids[1 - cur].classList.remove('on');
+  v.currentTime = 0; v.play();
+  if (n + 1 < PARTS.length) load(vids[1 - cur], n + 1);   // the next part downloads while this one plays
+}
+vids.forEach((v) => {
+  v.addEventListener('ended', () => {
+    if (v !== vids[cur]) return;
+    if (part < STOPS.length) ask(STOPS[part]); else ask(END, true);
+  });
+  v.addEventListener('pause', () => { if (!v.ended && v === vids[cur] && !$('ask').classList.contains('show')) $('paused').classList.add('show'); });
+  v.addEventListener('play', () => $('paused').classList.remove('show'));
+});
+$('frame').addEventListener('click', (e) => {
+  if (e.target.closest('.card, #start')) return;
+  const v = vids[cur];
+  if (v.ended || $('ask').classList.contains('show')) return;
+  v.paused ? v.play() : v.pause();
+});
+$('play').addEventListener('click', () => { $('start').style.display = 'none'; playPart(0); });
+load(vids[0], 0);
+
+function ask(s, end) {
+  $('askStep').textContent = s.step;
+  $('askTitle').textContent = s.title;
+  const have = (saved.have || []).filter((x) => x !== 'هنوز مطمئن نیستم');
+  $('askHint').textContent = end ? (have.length ? `گوشه‌ی خالیِ شما: ${have.join('، ')}. انتخاب با خودتونه.` : 'هیچ انتخابی درست‌تر یا غلط‌تر نیست.') : s.hint;
+  $('askNote').textContent = '';
+  const box = $('askChips'), go = $('askGo');
+  box.innerHTML = '';
+  const picked = new Set();
+  go.textContent = s.go;
+  go.disabled = !end;
+  for (const o of s.opts) {
+    const c = document.createElement('button');
+    c.className = 'chip'; c.textContent = o; c.setAttribute('aria-pressed', 'false');
+    c.onclick = () => {
+      if (!s.many) { picked.clear(); box.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false')); }
+      picked.has(o) ? picked.delete(o) : picked.add(o);
+      c.setAttribute('aria-pressed', String(picked.has(o)));
+      saved[s.key] = [...picked]; save();
+      if (!end) go.disabled = picked.size === 0;
+      if (end && picked.size) $('askNote').textContent = 'ثبت شد.';
+    };
+    box.appendChild(c);
+  }
+  go.onclick = () => {
+    $('ask').classList.remove('show');
+    if (end) { cur = 0; load(vids[0], 0); playPart(0); return; }
+    cur = 1 - cur; playPart(part + 1);
+  };
+  $('ask').classList.add('show');
+}
+</script>
+</body>
+</html>
