@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جواب سؤال‌ها</title>
+<meta name="description" content="جواب کوتاه به سؤال‌هایی که بعد از فیلم «اقتصاد مشارکتی» معمولاً پیش میاد.">
+<meta property="og:title" content="کدوم سؤال تو ذهنتونه؟">
+<meta property="og:image" content="https://amirzaee1.github.io/eghtesad-mosharekati/javab/media/haram.jpg">
+<style>
+@font-face { font-family: Vazirmatn; src: url(../fonts/Vazirmatn-SemiBold.ttf); font-display: swap; }
+@font-face { font-family: Lalezar; src: url(../fonts/Lalezar-Regular.ttf); font-display: swap; }
+:root { --paper: #F4ECDF; --card: #FBF5EA; --ink: #221D18; --or: #E5602A; --soft: rgba(34,29,24,.6); --line: rgba(34,29,24,.14); }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; }
+body { background-image: repeating-linear-gradient(to bottom, transparent 0 39px, rgba(34,29,24,.05) 39px 40px); }
+main { max-width: 760px; margin: 0 auto; padding: 36px 16px 48px; }
+header { text-align: center; margin-bottom: 28px; }
+.kick { color: var(--soft); font-size: 15px; margin: 0 0 6px; }
+h1 { font-family: Lalezar, Vazirmatn, sans-serif; font-weight: normal; color: var(--or); font-size: clamp(34px, 9vw, 48px); line-height: 1.25; margin: 0; }
+h1::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 2px; background: var(--or); margin: 12px auto 0; }
+.lead { font-size: 17px; line-height: 1.8; margin: 14px 0 0; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+.q { all: unset; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; cursor: pointer; background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .15s, border-color .15s; }
+.q:hover, .q:focus-visible { border-color: var(--or); transform: translateY(-2px); }
+.q:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+.shot { position: relative; aspect-ratio: 9 / 11; overflow: hidden; background: var(--paper); border-bottom: 2px solid var(--line); }
+.shot img { width: 100%; height: auto; display: block; transform: translateY(-11.5%); }
+.play { position: absolute; left: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.play::before { content: ""; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent var(--paper); margin-left: 4px; }
+.txt { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.txt b { font-family: Lalezar, Vazirmatn, sans-serif; font-weight: normal; font-size: 21px; line-height: 1.35; }
+.txt span { color: var(--soft); font-size: 14px; }
+.seen .txt span::after { content: " · دیدید"; color: var(--or); }
+footer { margin-top: 34px; text-align: center; color: var(--soft); font-size: 16px; line-height: 1.9; }
+
+#player { position: fixed; inset: 0; z-index: 10; background: rgba(20,17,14,.96); display: none; align-items: center; justify-content: center; }
+#player.show { display: flex; }
+#box { position: relative; height: 100dvh; aspect-ratio: 9 / 16; max-width: 100vw; background: var(--paper); }
+video { width: 100%; height: 100%; display: block; object-fit: contain; background: var(--paper); }
+.ctl { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; z-index: 2; font: inherit; font-size: 16px; padding: 8px 16px; border-radius: 999px; border: 0; background: rgba(34,29,24,.82); color: var(--paper); cursor: pointer; }
+#after { position: absolute; inset: auto 0 0 0; z-index: 2; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); background: var(--paper); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.25); display: none; }
+#after.show { display: block; }
+#after p { margin: 0 0 12px; color: var(--soft); font-size: 15px; }
+.go { font: inherit; font-family: Lalezar, Vazirmatn, sans-serif; font-size: 21px; width: 100%; padding: 13px; border: 0; border-radius: 14px; background: var(--ink); color: var(--paper); cursor: pointer; margin-top: 8px; }
+.go.light { background: transparent; color: var(--ink); border: 2px solid rgba(34,29,24,.3); }
+#tap { position: absolute; inset: 0; z-index: 1; display: none; place-items: center; background: rgba(244,236,223,.35); border: 0; cursor: pointer; }
+#tap.show { display: grid; }
+#tap i { width: 84px; height: 84px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+#tap i::before { content: ""; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent var(--paper); margin-left: 8px; }
+@media (prefers-reduced-motion: reduce) { .q { transition: none; } .q:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kick">بعد از فیلم «اقتصاد مشارکتی»</p>
+    <h1>کدوم سؤال تو ذهنتونه؟</h1>
+    <p class="lead">هر کدوم رو بزنید، جواب کوتاهش رو ببینید.<br>بیشترشون زیر یک دقیقه و نیم‌اند.</p>
+  </header>
+  <ul class="grid" id="grid"></ul>
+  <footer>جوابتون اینجا نبود؟<br>از همون کسی که این لینک رو براتون فرستاده بپرسید.</footer>
+</main>
+
+<div id="player" role="dialog" aria-modal="true" aria-label="جواب سؤال">
+  <div id="box">
+    <video id="v" playsinline preload="metadata"></video>
+    <button id="tap" aria-label="پخش"><i></i></button>
+    <button class="ctl" id="close">بستن</button>
+    <div id="after">
+      <p id="afterNote">سؤال بعدی</p>
+      <button class="go" id="next"></button>
+      <button class="go light" id="back">برگشت به سؤال‌ها</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// the order puts the film's four quick-pick questions first
+const Q = [
+  ['haram', 'این هرمی نیست؟', 96], ['vaght', 'وقت ندارم', 87], ['pool', 'پول ندارم', 72], ['pas', 'از پسش برنمیام', 88],
+  ['kolah', 'اینا کلاهبردارن', 70], ['javab', 'این کارها جواب نمی‌ده', 76], ['ghablan', 'قبلاً امتحان کردم', 82],
+  ['kasi', 'کسی رو ندارم', 74], ['fekr', 'باید فکر کنم', 57], ['hamsar', 'باید با همسرم مشورت کنم', 86],
+];
+const FA = '۰۱۲۳۴۵۶۷۸۹', fa = (s) => String(s).replace(/\d/g, (d) => FA[d]);
+const len = (s) => fa(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+const $ = (id) => document.getElementById(id);
+let seen = [];
+try { seen = JSON.parse(localStorage.getItem('javab-seen') || '[]'); } catch (e) {}
+const mark = (k) => { if (!seen.includes(k)) seen.push(k); try { localStorage.setItem('javab-seen', JSON.stringify(seen)); } catch (e) {} draw(); };
+
+function draw() {
+  $('grid').innerHTML = Q.map(([k, t, s]) => `<li${seen.includes(k) ? ' class="seen"' : ''}><button class="q" data-k="${k}">
+    <div class="shot"><img src="media/${k}.jpg" alt="" loading="lazy" width="360" height="640"><span class="play"></span></div>
+    <div class="txt"><b>${t}</b><span>${len(s)} دقیقه</span></div></button></li>`).join('');
+}
+draw();
+$('grid').addEventListener('click', (e) => { const b = e.target.closest('.q'); if (b) open(b.dataset.k, true); });
+
+const v = $('v');
+let cur = null, lastFocus = null;
+function open(k, play) {
+  cur = Q.findIndex((q) => q[0] === k);
+  if (cur < 0) return;
+  lastFocus = document.activeElement;
+  v.src = `media/${k}.mp4`; v.poster = `media/${k}.jpg`;
+  $('after').classList.remove('show');
+  $('player').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  history.replaceState(null, '', `?q=${k}`);
+  $('tap').classList.toggle('show', !play);
+  if (play) v.play().catch(() => $('tap').classList.add('show'));   // no sound without a tap: show the play button
+  $('close').focus();
+}
+function close() {
+  v.pause(); v.removeAttribute('src'); v.load();
+  $('player').classList.remove('show');
+  document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname);
+  if (lastFocus) lastFocus.focus();
+}
+$('tap').onclick = () => { $('tap').classList.remove('show'); v.play(); };
+v.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); });
+v.addEventListener('pause', () => { if (!v.ended && $('player').classList.contains('show')) $('tap').classList.add('show'); });
+v.addEventListener('play', () => $('tap').classList.remove('show'));
+v.addEventListener('ended', () => {
+  mark(Q[cur][0]);
+  const n = Q.find(([k], i) => i > cur && !seen.includes(k)) || Q.find(([k]) => !seen.includes(k));
+  $('afterNote').textContent = n ? 'سؤال بعدی' : 'همه رو دیدید.';
+  $('next').style.display = n ? '' : 'none';
+  if (n) { $('next').textContent = n[1]; $('next').onclick = () => open(n[0], true); }
+  $('after').classList.add('show');
+  $('tap').classList.remove('show');
+});
+$('close').onclick = close;
+$('back').onclick = close;
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('player').classList.contains('show')) close(); });
+// a link like ?q=haram (from the film's question stop) opens that answer straight away
+const q = new URLSearchParams(location.search).get('q');
+if (q) open(q, false);
+</script>
+</body>
+</html>
