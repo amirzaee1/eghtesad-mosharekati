@@ -89,8 +89,8 @@ const END = { step: 'آخر فیلم', title: 'الان به کدوم نزدیک
 const $ = (id) => document.getElementById(id);
 const vids = [$('v0'), $('v1')];
 let part = 0, cur = 0;
-const saved = JSON.parse(localStorage.getItem('eghtesad') || '{}');
-const save = () => localStorage.setItem('eghtesad', JSON.stringify(saved));
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('eghtesad') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('eghtesad', JSON.stringify(saved)); } catch (e) {} };
 
 // progress bar (no marks: the stops are a surprise)
 const done = () => PARTS.slice(0, part).reduce((a, b) => a + b, 0);
